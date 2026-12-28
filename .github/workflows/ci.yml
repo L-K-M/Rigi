@@ -15,6 +15,9 @@ concurrency:
 
 jobs:
   native:
+    # GitHub has few Mac machines. Only releases and runs started by hand use
+    # them: gh workflow run ci.yml --ref <branch>
+    if: github.event_name == 'workflow_dispatch'
     # GitHub no longer accepts macos-14 jobs ("configuration not supported").
     # macos-15 ships Xcode 16 or later; Package.swift still declares the
     # Swift 5.9 tools floor.
